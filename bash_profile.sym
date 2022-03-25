@@ -6,6 +6,13 @@
 # Load the shell dotfiles, and then some:
 # removed: path, extra
 
+
+###
+# zsh
+###
+
+setopt inc_append_history hist_ignore_dups hist_ignore_space
+
 #########
 # COMMON
 #########
