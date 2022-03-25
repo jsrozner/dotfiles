@@ -1,4 +1,4 @@
-##
+#
 # Functions and aliases for use with stanford nlp cluster (whether on cluster or on mac)
 ##
 
@@ -110,6 +110,7 @@ function sremote {
 
 # Kinit and ssh to any of sc, scdt, jamie
 # Args: $1 optional; if give will ssh into this node
+# #sshfs jamie:/nlp/u/rozner /Users/jsrozner/MOUNT/scdt
 function stanf {
   if [ `whoami` != ${local_user_name} ]
   then 
@@ -122,12 +123,19 @@ function stanf {
 
   # Mount for scratch space
   echo "  Mounting remote at ${mount_point}. Use 'um' to unmount"
-  sshfs scdt: $mount_point
+  # sshfs scdt: $mount_point
+  if [ ${#} -ne 0 ]; then
+    echo "mounting from $1"
+    sshfs $1: $mount_point
+  else
+    echo "mounting from scdt"
+    sshfs scdt: $mount_point
+  fi
 
   # ssh onto machine if arg given
-  if [ ${#} -ne 0 ]; then
-    sremote $1
-  fi
+  # if [ ${#} -ne 0 ]; then
+  #   sremote $1
+  # fi
 
   echo "after setting up a remote job, run tunnels locally"
 }
@@ -136,6 +144,10 @@ alias um='umount ${mount_point}'
 alias sc='sremote sc'
 alias scdt='sremote scdt'
 
+function tun {
+  host=$2.stanford.edu
+  ssh -N -L ${1}:localhost:${1} $host &
+}
 
 function tunnels {
   if [ ${#} -lt 2 ]; then

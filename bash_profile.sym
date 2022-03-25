@@ -54,7 +54,7 @@ complete -W "NSGlobalDomain" defaults
 ##################
 
 # Stanford profile sourcing
-if [[ `hostname` == *"stanford.edu" ]]
+if [[ `hostname` == *"stanford.edu" ]] && [[ `whoami` == "rozner" ]]
 then 
   echo "sourcing stanf nlp profile"
   . ~/.prof_stanf_nlp
@@ -78,6 +78,8 @@ export PATH="$GOPATH:$GOPATH/bin:$PATH:$HOME/.bin:/usr/local/bin:/usr/bin:/bin:/
 export PATH=/usr/local/sbin:$PATH
 # default OS X CDPATH. Can be overwritten in other profiles.
 # export CDPATH=.:~:~/Programming:~/Classes
+export PATH=/usr/local/opt/ruby/bin:$PATH
+export PATH=/usr/local/lib/ruby/gems/3.0.0/bin/:$PATH
 
 ###
 # Conda for local mac

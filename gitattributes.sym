@@ -1,2 +1,6 @@
 # Automatically normalize line endings for all text-based files
 * text=auto
+
+*.ipynb	diff=jupyternotebook
+
+*.ipynb	merge=jupyternotebook
