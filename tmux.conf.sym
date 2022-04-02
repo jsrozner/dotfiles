@@ -24,6 +24,7 @@ set -g @plugin 'tmux-plugins/tmux-sensible'
 
 set -g @plugin 'tmux-plugins/tmux-resurrect'
 set -g @plugin 'tmux-plugins/tmux-continuum'
+set -g @continuum-restore 'on'
 
 # Add more plugins below this line
 #set -g @plugin 'christoomey/vim-tmux-navigator'
