@@ -1,0 +1,39 @@
+# Default GitHub key
+Host github.com
+  HostName github.com
+  User jsrozner
+  IdentityFile ~/.ssh/id_rsa
+Host rice*.stanford.edu oat*.stanford.edu wheat*.stanford.edu
+  GSSAPIAuthentication yes
+  GSSAPIDelegateCredentials yes
+  #GSSAPIKeyExchange yes
+# Stanford CS config
+Host jamie
+  HostName jamie.stanford.edu
+  User rozner
+  GSSAPIDelegateCredentials yes
+  GSSAPIAuthentication yes
+Host sc
+  HostName sc.stanford.edu
+  ProxyJump jamie
+  User rozner
+  GSSAPIDelegateCredentials yes
+  GSSAPIAuthentication yes
+Host scdt
+  HostName scdt.stanford.edu
+  ProxyJump jamie
+  User rozner
+  GSSAPIDelegateCredentials yes
+  GSSAPIAuthentication yes
+Host john*.stanford.edu jagupard*.stanford.edu
+  User rozner
+  ProxyJump jamie
+  GSSAPIDelegateCredentials yes
+  GSSAPIAuthentication yes
+
+# Default
+Host *
+  UseKeychain yes
+  AddKeysToAgent yes
+  IdentityFile ~/.ssh/id_rsa
+  IdentityFile ~/.ssh/id_rsa_azure
