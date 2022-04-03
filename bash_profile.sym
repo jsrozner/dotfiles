@@ -11,7 +11,17 @@
 # zsh
 ###
 
-setopt inc_append_history hist_ignore_dups hist_ignore_space
+if [[ $SHELL == *zsh ]]; then
+  setopt inc_append_history hist_ignore_dups hist_ignore_space
+fi
+
+###
+# mac m1
+###
+if [[ $(uname -p) == 'arm' ]]; then
+  echo 'setting for m1 chip'
+  eval $(/opt/homebrew/bin/brew shellenv)
+fi
 
 #########
 # COMMON

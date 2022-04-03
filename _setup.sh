@@ -32,6 +32,7 @@ if [ `whoami` == "jsrozner" ]; then
 
   echo Symlinking Karabiner dir
   # copy karabiner directory, since single file doesn't work for profile switching
+  mkdir ~/.config/    # in case doesn't exist yet
   $cmd `pwd`/other_config/karabiner/ ~/.config
 
   echo symlinking ssh config
