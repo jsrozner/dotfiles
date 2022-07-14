@@ -19,8 +19,28 @@ fi
 # mac m1
 ###
 if [[ $(uname -p) == 'arm' ]]; then
-  echo 'setting for m1 chip'
-  eval $(/opt/homebrew/bin/brew shellenv)
+  echo 'setting for m1 chip (nvm, bash_completion)'
+  eval $(/opt/homebrew/bin/brew shellenv)   # todo: what is this
+
+  # todo: use $(brew --prefix)
+  [[ -r "/opt/homebrew/etc/profile.d/bash_completion.sh" ]] && . "/opt/homebrew/etc/profile.d/bash_completion.sh"
+
+  export NVM_DIR="$HOME/.nvm"
+  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
+
+  [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+
+  # git completion
+  . `brew --prefix`/etc/bash_completion.d/git-completion.bash
+  . `brew --prefix`/etc/bash_completion.d/git-flow-completion.bash  || echo 'you may need to manually download git-flow-completion'
+
+else
+  echo 'not on m1 chip (not tested since changes made to brew installs of bash completion on 7/14/2022'
+  export NVM_DIR="$HOME/.nvm"
+#[[ -r "/usr/local/etc/profile.d/bash_completion.sh" ]] && . "/usr/local/etc/profile.d/bash_completion.sh"
+  [ -s "/usr/local/opt/nvm/nvm.sh" ] && \. "/usr/local/opt/nvm/nvm.sh"  # This loads nvm
+  [ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/usr/local/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+
 fi
 
 #########
@@ -59,8 +79,7 @@ set -o vi
 # Add tab completion for SSH hostnames based on ~/.ssh/config, ignoring wildcards
 [ -e "$HOME/.ssh/config" ] && complete -o "default" -o "nospace" -W "$(grep "^Host" ~/.ssh/config | grep -v "[?*]" | cut -d " " -f2 | tr ' ' '\n')" scp sftp ssh
 
-# bash completion - source if available
-[[ -r "/usr/local/etc/profile.d/bash_completion.sh" ]] && . "/usr/local/etc/profile.d/bash_completion.sh"
+# note: 7/14/2022: bash completion moved up in this file
 
 # Add tab completion for `defaults read|write NSGlobalDomain`
 # You could just use `-g` instead, but I like being explicit
@@ -83,7 +102,13 @@ fi
 ####################
 echo "we seem to be on josh's mac. sourcing appropriately"
 
-([[ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]] && . "$(brew --prefix)/etc/profile.d/bash_completion.sh") || echo "bash completion seems not to be installed"
+# original bash completion
+# ([[ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]] && . "$(brew --prefix)/etc/profile.d/bash_completion.sh") || echo "bash completion seems not to be installed"
+# new bash completion (2)
+# export BASH_COMPLETION_COMPAT_DIR="$(brew --prefix)/etc/bash_completion.d"
+# ([[ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]] && . "$(brew --prefix)/etc/profile.d/bash_completion.sh") || echo "bash completion seems to have an issue"
+# todo
+# source $(brew --prefix)/etc/bash_completion.d/git-completion.bash
 
 ###
 # PATH mods
@@ -125,9 +150,6 @@ then
 
 fi
 
-export NVM_DIR="$HOME/.nvm"
-  [ -s "/usr/local/opt/nvm/nvm.sh" ] && \. "/usr/local/opt/nvm/nvm.sh"  # This loads nvm
-  [ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/usr/local/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 
 # avoid accidental deletes
