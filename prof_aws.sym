@@ -1,0 +1,13 @@
+# check vim clipboard enabled
+vim --version | grep -q '\+clipboard' || echo -e 'clipboard not enabled for vim;
+please run "sudo apt-get install vim-gtk3 -y"\n'
+
+#echo "sourcing aws original bashrc"
+#. ~/.bashrc_aws_orig || echo "aws bashrc not found"
+
+echo 'Adding NVM and yarn to path'
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
+

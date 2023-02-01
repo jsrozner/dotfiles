@@ -97,6 +97,14 @@ then
   return
 fi
 
+# AWS profile sourcing
+if [[ `hostname` == "ip"* ]] && [[ `whoami` == "ubuntu" ]]
+then 
+  echo "sourcing aws profile" 
+  . ~/.prof_aws
+  return
+fi
+
 ####################
 # MAC ONLY
 ####################
@@ -149,8 +157,6 @@ then
   conda deactivate
 
 fi
-
-
 
 # avoid accidental deletes
 #alias rm="rm -i"

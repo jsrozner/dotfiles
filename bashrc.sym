@@ -28,5 +28,7 @@
 #     ssh localhost 'echo "PS1: >$PS1<"'
 #
 
+# josh:
+# this file is *not* sourced by tmux
 [ -n "$PS1" ] && source ~/.bash_profile
 

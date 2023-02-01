@@ -1,5 +1,13 @@
 # Josh’s dotfiles
 
+####
+# Notes: 02/01/2023:
+- create a new ssh key on github/ on the machine
+- clone with ssh (otherwise need to run git remote to change from http to https), run setup.sh; handle any pre-existing files like bashrc
+- git submodule update --recursive --init (necessary for tmux/ vim etc)
+- verify that tmux/vim play well together by trying to move bw tmux and vim
+  windows
+
 # todo:
 # - review the mac defaults setup
 # - make sure pycharm syncs
