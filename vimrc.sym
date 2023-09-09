@@ -51,6 +51,10 @@ filetype plugin on
 " backspcae
 :set backspace=2
 
+" show file name / status
+set laststatus=2
+set statusline+=%F
+
 "let g:tmux_navigator_no_mappings = 1
 "
 "nnoremap <silent> <C-J> :TmuxNavigateDown<CR>

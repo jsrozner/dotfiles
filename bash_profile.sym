@@ -6,84 +6,96 @@
 # Load the shell dotfiles, and then some:
 # removed: path, extra
 
+# sets various homebrew prefix, cellar, repo, path, manpath, infopath
+eval "$("$(brew --prefix)"/bin/brew shellenv)"
 
-###
-# zsh
-###
+# NVM (up here so that we can also load completions for both bash and zsh)
+export NVM_DIR="$HOME/.nvm"
+[ -s "$(brew --prefix)/opt/nvm/nvm.sh" ] && \. "$(brew --prefix)/opt/nvm/nvm.sh"  # This loads nvm
 
 if [[ $SHELL == *zsh ]]; then
-  setopt inc_append_history hist_ignore_dups hist_ignore_space
-fi
+  # zsh completions
+  if type brew &>/dev/null; then
+    FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
 
-###
-# mac m1
-###
-if [[ $(uname -p) == 'arm' ]]; then
+    autoload -Uz compinit
+    compinit
+  fi
+
+  # todo: git info is not working
+  source ~/.prompt_zsh
+
+  # todo
+  echo "TODO Review settings for zsh history"
+  # setopt inc_append_history hist_ignore_dups hist_ignore_space
+else 
+  # BASH
+  echo "Setting defaults for BASH"
   echo 'setting for m1 chip (nvm, bash_completion)'
-  eval $(/opt/homebrew/bin/brew shellenv)   # todo: what is this
 
-  # todo: use $(brew --prefix)
-  [[ -r "/opt/homebrew/etc/profile.d/bash_completion.sh" ]] && . "/opt/homebrew/etc/profile.d/bash_completion.sh"
-
-  export NVM_DIR="$HOME/.nvm"
-  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-
-  [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
-
+  # BASH completions
+  [[ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]] && . "$(brew --prefix)/etc/profile.d/bash_completion.sh"
+  [ -s "$(brew --prefix)/opt/nvm/etc/bash_completion.d/nvm" ] && \. "$(brew --prefix)/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
   # git completion
-  . `brew --prefix`/etc/bash_completion.d/git-completion.bash
-  . `brew --prefix`/etc/bash_completion.d/git-flow-completion.bash  || echo 'you may need to manually download git-flow-completion'
+  . "$(brew --prefix)/etc/bash_completion.d/git-completion.bash"
+  . "$(brew --prefix)/etc/bash_completion.d/git-flow-completion.bash" || echo "you may need to manually download git-flow-completion"
 
-else
-  echo 'not on m1 chip (not tested since changes made to brew installs of bash completion on 7/14/2022'
-  export NVM_DIR="$HOME/.nvm"
-#[[ -r "/usr/local/etc/profile.d/bash_completion.sh" ]] && . "/usr/local/etc/profile.d/bash_completion.sh"
-  [ -s "/usr/local/opt/nvm/nvm.sh" ] && \. "/usr/local/opt/nvm/nvm.sh"  # This loads nvm
-  [ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/usr/local/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+  # Add tab completion for SSH hostnames based on ~/.ssh/config, ignoring wildcards
+  [ -e "$HOME/.ssh/config" ] && complete -o "default" -o "nospace" -W "$(grep "^Host" ~/.ssh/config | grep -v "[?*]" | cut -d " " -f2 | tr ' ' '\n')" scp sftp ssh
+
+  # Add tab completion for `defaults read|write NSGlobalDomain`
+  # You could just use `-g` instead, but I like being explicit
+  complete -W "NSGlobalDomain" defaults
+
+  # original bash completion
+  # ([[ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]] && . "$(brew --prefix)/etc/profile.d/bash_completion.sh") || echo "bash completion seems not to be installed"
+  # new bash completion (2)
+  # export BASH_COMPLETION_COMPAT_DIR="$(brew --prefix)/etc/bash_completion.d"
+  # ([[ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]] && . "$(brew --prefix)/etc/profile.d/bash_completion.sh") || echo "bash completion seems to have an issue"
+  # todo
+  # source $(brew --prefix)/etc/bash_completion.d/git-completion.bash
+
+  ## end bash completion
+
+  source ~/.prompt_bash
+
+  #########
+  # BASH mods
+  #########
+  echo "making various bash mods"
+
+  # avoid closing tmux sessions
+  set -o ignoreeof
+  # Case-insensitive globbing (used in pathname expansion)
+  shopt -s nocaseglob
+  # Append to the Bash history file, rather than overwriting it
+  shopt -s histappend
+  # Autocorrect typos in path names when using `cd`
+  shopt -s cdspell
+  # Enable some Bash 4 features when possible:
+  # * `autocd`, e.g. `**/qux` will enter `./foo/bar/baz/qux`
+  # * Recursive globbing, e.g. `echo **/*.txt`
+  for option in autocd globstar; do
+    shopt -s "$option" 2> /dev/null
+  done
 
 fi
+
 
 #########
 # COMMON
 #########
-echo "From bash_profile, sourcing bash_prompts, exports, aliases, function, function_stanf"
-for file in ~/.{bash_prompt,exports,aliases,functions,func_stanf}; do
-  [ ! -f "$file" ] && echo "$file does not exist (bash_profile.sym)"
+echo "From bash_profile, sourcing exports, aliases, function, function_stanf"
+for file in ~/.{exports,aliases*,functions,func_stanf}; do
+  [ ! -f "$file" ] && echo "$file does not exist \(bash_profile.sym\)"
 	[ -r "$file" ] && source "$file" 
 done
 unset file
 echo "Done sourcing auxiliary. Continuing in bash_profile" 
 
-#########
-# BASH mods
-#########
-echo "making various bash mods"
-
-# avoid closing tmux sessions
-set -o ignoreeof
-# Case-insensitive globbing (used in pathname expansion)
-shopt -s nocaseglob
-# Append to the Bash history file, rather than overwriting it
-shopt -s histappend
-# Autocorrect typos in path names when using `cd`
-shopt -s cdspell
-# Enable some Bash 4 features when possible:
-# * `autocd`, e.g. `**/qux` will enter `./foo/bar/baz/qux`
-# * Recursive globbing, e.g. `echo **/*.txt`
-for option in autocd globstar; do
-	shopt -s "$option" 2> /dev/null
-done
 # VI mode!
 set -o vi
 
-# Add tab completion for SSH hostnames based on ~/.ssh/config, ignoring wildcards
-[ -e "$HOME/.ssh/config" ] && complete -o "default" -o "nospace" -W "$(grep "^Host" ~/.ssh/config | grep -v "[?*]" | cut -d " " -f2 | tr ' ' '\n')" scp sftp ssh
-
-# note: 7/14/2022: bash completion moved up in this file
-
-# Add tab completion for `defaults read|write NSGlobalDomain`
-# You could just use `-g` instead, but I like being explicit
-complete -W "NSGlobalDomain" defaults
 
 ##################
 # Computer specific
@@ -108,15 +120,8 @@ fi
 ####################
 # MAC ONLY
 ####################
-echo "we seem to be on josh's mac. sourcing appropriately"
+echo "we seem to be on joshs mac. sourcing appropriately"
 
-# original bash completion
-# ([[ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]] && . "$(brew --prefix)/etc/profile.d/bash_completion.sh") || echo "bash completion seems not to be installed"
-# new bash completion (2)
-# export BASH_COMPLETION_COMPAT_DIR="$(brew --prefix)/etc/bash_completion.d"
-# ([[ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]] && . "$(brew --prefix)/etc/profile.d/bash_completion.sh") || echo "bash completion seems to have an issue"
-# todo
-# source $(brew --prefix)/etc/bash_completion.d/git-completion.bash
 
 ###
 # PATH mods
@@ -135,31 +140,34 @@ export PATH=/usr/local/lib/ruby/gems/3.0.0/bin/:$PATH
 # Conda for local mac
 ###
 
-if [ `whoami` == "jsrozner" ]
-then 
+# https://unix.stackexchange.com/questions/255480/why-does-behave-differently-inside-in-zsh-and-bash
+if [[ "$(whoami)" == "jsrozner" ]]
+then
   echo "setting mac for conda"
 
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-  __conda_setup="$('/usr/local/Caskroom/miniconda/base/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+  # >>> conda initialize >>>
+  # !! Contents within this block are managed by 'conda init' !!
+  __conda_setup="$('/opt/homebrew/Caskroom/miniconda/base/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
   if [ $? -eq 0 ]; then
       eval "$__conda_setup"
   else
-      if [ -f "/usr/local/Caskroom/miniconda/base/etc/profile.d/conda.sh" ]; then
-          . "/usr/local/Caskroom/miniconda/base/etc/profile.d/conda.sh"
+      if [ -f "/opt/homebrew/Caskroom/miniconda/base/etc/profile.d/conda.sh" ]; then
+          . "/opt/homebrew/Caskroom/miniconda/base/etc/profile.d/conda.sh"
       else
-          export PATH="/usr/local/Caskroom/miniconda/base/bin:$PATH"
+          export PATH="/opt/homebrew/Caskroom/miniconda/base/bin:$PATH"
       fi
   fi
   unset __conda_setup
-# <<< conda initialize <<<
-# josh adds:
+  # <<< conda initialize <<<
+  # josh adds:
   conda deactivate
-
 fi
 
 # avoid accidental deletes
 #alias rm="rm -i"
+
+# loads rust compiler
+. "$HOME/.cargo/env"
 
 
 #### OLD ####
@@ -184,3 +192,4 @@ fi
 #  . ~/.linbox_profile
 #fi
 #### END OLD ###
+

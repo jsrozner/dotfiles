@@ -28,5 +28,18 @@
 #     ssh localhost 'echo "PS1: >$PS1<"'
 #
 
+echo "Sourcing from zshrc.sym  (just loads .bash_profile)"
+
+# todo: consider also adding an indent level
+source_with_echo() {
+    local filename="$1"
+    echo ">>>> Sourcing from $filename"
+    source "$filename"
+    echo ">>>> done sourcing from $filename"
+}
+
+# during loading, set up so that we echo which file we are in
+alias source=source_with_echo
 [ -n "$PS1" ] && source ~/.bash_profile
+unalias source
 

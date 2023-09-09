@@ -1,0 +1,32 @@
+export TERM=xterm-color
+
+RED=$(tput setaf 1)
+GREEN=$(tput setaf 2)
+#PURPLE=$(tput setaf 5)
+BLUE=$(tput setaf 6)
+WHITE=$(tput setaf 7)
+
+# seems to break below
+#case $(uname) in
+#Darwin)
+#    prompt_color=${BLUE}    # green(46) on black(16)
+#    ;;
+#*)
+#    prompt_color=${PURPLE}
+#    ;;
+#esac
+
+parse_git_dirty () {
+  [[ $(git status 2> /dev/null | tail -n1) != "nothing to commit (working directory clean)" ]] && echo "*"
+}
+parse_git_branch () {
+  git branch --no-color 2> /dev/null | sed -e '/^[^*]/d' -e "s/* \(.*\)/\1$(parse_git_dirty)/"
+#  git symbolic-ref --short HEAD 2> /dev/null | sed -e '/^[^*]/d' -e "s/* \(.*\)/\1$(parse_git_dirty)/"
+}
+setopt PROMPT_SUBST
+
+# Note: needs to be single quote in order to rerun
+PROMPT='${BLUE}%n@%m %~ ${RED} $(parse_git_branch) ${GREEN}
+[%*] $WHITE'
+
+#unset prompt_color

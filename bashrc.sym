@@ -30,5 +30,4 @@
 
 # josh:
 # this file is *not* sourced by tmux
-[ -n "$PS1" ] && source ~/.bash_profile
-
+[ -n "$PS1" ] && source ~/.bash_profile || echo "Either not PS1 or bash_profile had an issue loading"

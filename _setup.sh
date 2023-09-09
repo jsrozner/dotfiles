@@ -1,6 +1,7 @@
-#!/bin/bash
 # Any new folders or files added need to also be added here, unless they are
 # post-fixed with .sym
+
+# todo: (during zsh migration) when running this; removed #!/bin/bash; instead run with "bash"...why?
 
 echo $1
 
@@ -15,15 +16,15 @@ echo
 
 for file in *.sym; do
   if [[ -f $file ]]; then
-    $cmd `pwd`/$file ~/.${file%.sym} && echo linked $file
+    $cmd "$(pwd)"/$file ~/.${file%.sym} && echo linked $file
   # avoid copying twice (e.g. tmux.sym/tmux.sym)
   elif [[ -d $file && ! -d ~/.${file%.sym} ]]; then   
-    $cmd `pwd`/$file ~/.${file%.sym} && echo linked dir $file
+    $cmd "$(pwd)"/$file ~/.${file%.sym} && echo linked dir $file
   fi
 done
 
 
-if [ `whoami` == "jsrozner" ]; then
+if [[ `whoami` == "jsrozner" ]]; then
   echo
   echo "linking mac specific files"
   # copy other config files
