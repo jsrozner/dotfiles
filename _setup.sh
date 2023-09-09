@@ -37,6 +37,16 @@ if [ `whoami` == "jsrozner" ]; then
 
   echo symlinking ssh config
   $cmd `pwd`/other_config/ssh_config ~/.ssh/config
+
+  if [ -d /Users/jsrozner/google_drive/_jsrozner_docs/local_sync/obsidian ];
+  then
+    echo composing obsidian vim synthetic
+    . `pwd`/vim.obsidian/make_obsidian_vimrc.sh
+    echo "copying vim rc to obsidian (symlink not supported)"
+    cp `pwd`/vimrc.obsidian.synth /Users/jsrozner/google_drive/_jsrozner_docs/local_sync/obsidian/.obsidian.vimrc 
+  else
+    echo "no obsidian vault found. will not link vimrc"
+  fi
 else
   echo "skipped some links because not on mac"
 fi
