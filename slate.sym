@@ -43,6 +43,9 @@ alias topleft corner top-left resize:screenSizeX/2;screenSizeY/2
 alias topright corner top-right resize:screenSizeX/2;screenSizeY/2
 alias bottomleft corner bottom-left resize:screenSizeX/2;screenSizeY/2
 alias bottomright corner bottom-right resize:screenSizeX/2;screenSizeY/2
+
+alias top corner top-left resize:screenSizeX;screenSizeY/2
+alias bottom corner bottom-left resize:screenSizeX;screenSizeY/2
  
 # 1 Monitor layout
 layout 1monitor 'iTerm':MAIN_FIRST                       ${1-right}
@@ -59,7 +62,7 @@ default 1monitor  resolutions:${mon-laptop}
  
 alias hyper ctrl;shift;alt;cmd
 
-#bind e:cmd  ${showNormalHint}
+bind e:cmd  ${showNormalHint}
  
 # Location bindings
 bind left:${hyper} ${lefthalf}
@@ -79,3 +82,6 @@ bind x:${hyper} ${bottomright}
 bind q:${hyper} ${leftthird}
 bind w:${hyper} ${midthird}
 bind e:${hyper} ${rightthird}
+bind t:${hyper} ${top}
+bind b:${hyper} ${bottom}
+
