@@ -3,6 +3,8 @@ Host github.com
   HostName github.com
   User jsrozner
   IdentityFile ~/.ssh/id_rsa
+  UseKeychain yes
+  AddKeysToAgent yes
 Host rice*.stanford.edu oat*.stanford.edu wheat*.stanford.edu
   GSSAPIAuthentication yes
   GSSAPIDelegateCredentials yes
@@ -32,8 +34,8 @@ Host john*.stanford.edu jagupard*.stanford.edu
   GSSAPIAuthentication yes
 
 # Default
-Host *
-  UseKeychain yes
-  AddKeysToAgent yes
-  IdentityFile ~/.ssh/id_rsa
-  IdentityFile ~/.ssh/id_rsa_azure
+#Host *
+#   UseKeychain yes
+#   AddKeysToAgent yes
+#   IdentityFile ~/.ssh/id_rsa
+#   IdentityFile ~/.ssh/id_rsa_azure
