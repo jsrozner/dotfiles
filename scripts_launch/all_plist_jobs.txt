@@ -3,3 +3,4 @@
 # it is checked automatically by scripts_setup.sh
 # to verify that all scripts have been loaded
 com.rozner.script.autobackup
+com.rozner.script.prog_environ_backup

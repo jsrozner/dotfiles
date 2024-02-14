@@ -24,4 +24,7 @@ Thumbs.db
 #pycache
 __pycache__
 
+# josh's local backup system
+.previous_backup_path.txt
+
 

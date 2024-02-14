@@ -7,3 +7,8 @@ other_config/karabiner/automatic_backups/
 tmux.sym/plugins/*
 tmux.sym/resurrect
 
+# don't include scripts_launch/bin, which should be symlinks
+scripts_launch/bin/*
+# don't include autobackup stuff
+autobackup/*
+
