@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.rozner.script.autobackup</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>Program</key>
+    <string>/Users/jsrozner/.dotfiles/scripts_launch/bin/autobackup.sh</string>
+
+    <key>StartInterval</key>
+    <integer>14400</integer> <!-- 4 hours in seconds -->
+
+    <key>StandardErrorPath</key>
+    <string>/Users/jsrozner/.rozner/.logs/plist_errors.log</string>
+
+    <key>StandardOutPath</key>
+    <string>/Users/jsrozner/.rozner/.logs/plist_log.log</string>
+</dict>
+</plist>

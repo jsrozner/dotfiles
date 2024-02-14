@@ -1,0 +1,5 @@
+# this file should have all the jobs that correspond
+# to the values in the plist folder
+# it is checked automatically by scripts_setup.sh
+# to verify that all scripts have been loaded
+com.rozner.script.autobackup

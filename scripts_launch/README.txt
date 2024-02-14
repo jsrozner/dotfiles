@@ -1,0 +1,1 @@
+bin dir should have only symlinks
