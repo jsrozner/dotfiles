@@ -170,6 +170,39 @@ fi
 . "$HOME/.cargo/env"
 
 
+# todo: webstorm/jetbrains does not auto navigate to definitions / usages of, e.g., to wrap_cmd_with_time_expiry (or any bash functions)
+
+#### safetey wrappers
+# todo: note that this is unnecessary bc brew won't let us install here anyway!
+source "$HOME/.dotfiles/tools/util/wrap_cmd_with_time_expiry.sh"
+_safe_pip() {
+  _wrap_cmd_with_time_expiry "pip3" "Are you sure you want to use global python?" 100 "$@"
+}
+#alias pip3=_safe_pip
+
+#### safe rm
+_wrap_trash_cli() {
+  # \source avoids the source_with_echo that we aliasded
+  \source "$HOME/.dotfiles/tools/util/load_conda_env.sh"
+  _load_conda_env _dotfiles_safe_rm
+  env python3 "$HOME/.dotfiles/tools/safe_rm/safe_rm.py" $@
+  _unload_conda_env
+}
+_rm_wrapper () {
+  echo "Do you really want to use rm? If yes, use rrm. Otherwise use t as an alias for trash (brew info trash)"
+  # indicate that rm did not succeed
+  return 1
+}
+rrm () {
+  _wrap_cmd_with_time_expiry "rm" "Confirm you want to use real rm for 2 min? (Maybe you want trash!)" "120"
+}
+compdef rrm=rm  # get same zsh completion
+alias rm=_rm_wrapper
+alias t=_wrap_trash_cli
+#alias t="trash-put" if we don't want the extra functionality
+### end safe rm / trash functionality
+
+
 #### OLD ####
 # Mac specific tweaks
 #if [ `uname` == "Darwin" ]; then
