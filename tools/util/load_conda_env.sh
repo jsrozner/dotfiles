@@ -11,5 +11,5 @@ _load_conda_env () {
 
 _unload_conda_env () {
   # throw away "use conda deactivate" note
-  source /opt/homebrew/Caskroom/miniconda/base/bin/deactivate 2>&1 /dev/null
+  source /opt/homebrew/Caskroom/miniconda/base/bin/deactivate  > /dev/null 2>&1
 }

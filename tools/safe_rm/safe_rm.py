@@ -95,8 +95,7 @@ def validate_removal(files, recurse):
         # directory (no permissions are required on the file itself). Abort if
         # we don't have these permissions.
         fullpath = Path(f).resolve()
-        # josh changed here
-        moveable = os.access(fullpath.parent, os.X_OK + os.W_OK) and os.access(fullpath, os.X_OK + os.W_OK)
+        moveable = os.access(fullpath.parent, os.X_OK + os.W_OK)
         if not moveable:
             print(f"Cannot remove {f_fmt}: permission denied. Aborting.")
             return False
@@ -109,11 +108,16 @@ def validate_removal(files, recurse):
 
         # Check for directory (that isn't a symlink) without the recursive
         # flag.
-        if os.path.isdir(f) and not os.path.islink(f) and not recurse:
-            print(
-                f"{f_fmt} is a directory, but {yellow('-r')} flag was not used. Aborting."
-            )
-            return False
+        if os.path.isdir(f):
+            moveable = os.access(fullpath, os.X_OK + os.W_OK)
+            if not moveable:
+                print(f"Cannot remove {f_fmt}: permission denied. Aborting.")
+                return False
+            if not os.path.islink(f) and not recurse:
+                print(
+                    f"{f_fmt} is a directory, but {yellow('-r')} flag was not used. Aborting."
+                )
+                return False
 
     num_files = len(files)
 
