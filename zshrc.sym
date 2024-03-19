@@ -28,7 +28,20 @@
 #     ssh localhost 'echo "PS1: >$PS1<"'
 #
 
-echo "Sourcing from zshrc.sym  (just loads .bash_profile)"
+# todo: we should be using local in all of these functions!
+
+_MSG_FILE="$HOME/.temp/messages.txt"
+echo "" > $_MSG_FILE
+_msg() {
+  local msg="$@"
+  # note that lineNo[0] is the line on which bash_source[1] (calling function) was called
+  local file=${BASH_SOURCE[1]}  # The file where the function was called
+  local lineno=${BASH_LINENO[0]}  # The line number where the function was called
+
+  echo "${file}:${lineno} ${msg}" >> $_MSG_FILE
+}
+
+echo "Sourcing from zshrc.sym  (will also load from .bash_profile)"
 
 # todo: consider also adding an indent level
 source_with_echo() {
@@ -43,3 +56,11 @@ alias source=source_with_echo
 [ -n "$PS1" ] && source ~/.bash_profile
 unalias source
 
+# todo: print "messages while loading"
+cat $_MSG_FILE
+unset _MSG_FILE
+unset -f _msg # unset function
+
+
+# new experiment #todo(nc)
+initHist
