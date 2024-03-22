@@ -1,0 +1,51 @@
+" Emulate Folding https://vimhelp.org/fold.txt.html#fold-commands
+exmap togglefold obcommand editor:toggle-fold
+nmap zo :togglefold
+nmap zc :togglefold
+nmap za :togglefold
+
+exmap unfoldall obcommand editor:unfold-all
+nmap zR :unfoldall
+
+exmap foldall obcommand editor:fold-all
+nmap zM :foldall
+
+" for bullets - when hitting o, treat it as go to end of line and hit enter
+" Smarter o and O (inserting prefix for markdown lists)
+" see https://forum.obsidian.md/t/vim-o-and-o-should-respect-understand-current-context-lists/48386/19
+exmap blankBelow obcommand obsidian-editor-shortcuts:insertLineBelow
+exmap blankAbove obcommand obsidian-editor-shortcuts:insertLineAbove
+nmap &a& :blankAbove
+nmap &b& :blankBelow
+nmap o &b&i
+nmap O &a&i
+
+
+" these don't work
+"nmap zm iOn my way<Esc>
+"noremap <F5> :source .obsidian.vimrc<CR>
+"noremap <F6> :source .dne<CR>
+
+exmap nextHeading jsfile .vim_js_helpers.js {jumpHeading(true)}
+exmap prevHeading jsfile .vim_js_helpers.js {jumpHeading(false)}
+nmap ]] :nextHeading
+nmap [[ :prevHeading
+
+exmap upJosh jsfile .vim_js_helpers.js {moveUpSkipCollapsed(false)}
+exmap downJosh jsfile .vim_js_helpers.js {moveUpSkipCollapsed(true)}
+nmap j :upJosh
+nmap k :downJosh
+
+" does not work
+" function! PreserveVisualColumn(motion)
+"     echo "hi"
+"     let l:current_col = virtcol('.')
+"     execute "normal! g0" . a:motion
+"     let l:line_length = virtcol('$') - 1
+"     if l:current_col > l:line_length
+"         let l:current_col = l:line_length
+"     endif
+"     execute "normal! " . l:current_col . "|"
+" endfunction
+
+source .vimrc

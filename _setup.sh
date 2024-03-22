@@ -3,6 +3,23 @@
 
 # todo: (during zsh migration) when running this; removed #!/bin/bash; instead run with "bash"...why?
 
+create_and_verify_symlink() {
+    # Check if two arguments are provided
+    if [ "$#" -ne 2 ]; then
+        echo "Usage: create_and_verify_symlink source target"
+        return 1
+    fi
+
+    # Create a symbolic link
+    ln -s "$1" "$2"
+
+    # Verify the symlink
+    local link_info=$(ls -l "$2")
+    if ! echo "$link_info" | grep -q -- "-> $1"; then
+        echo "SYM LINK FAILED: '$2' does not point to '$1'"
+    fi
+}
+
 echo $1
 
 cmd="ln -s"
@@ -39,15 +56,23 @@ if [[ `whoami` == "jsrozner" ]]; then
   echo symlinking ssh config
   $cmd `pwd`/other_config/ssh_config ~/.ssh/config
 
-  if [ -d /Users/jsrozner/google_drive/_jsrozner_docs/local_sync/obsidian ];
-  then
-    echo composing obsidian vim synthetic
-    . `pwd`/vim.obsidian/make_obsidian_vimrc.sh
-    echo "copying vim rc to obsidian (symlink not supported)"
-    cp `pwd`/vimrc.obsidian.synth /Users/jsrozner/google_drive/_jsrozner_docs/local_sync/obsidian/.obsidian.vimrc 
-  else
-    echo "no obsidian vault found. will not link vimrc"
-  fi
+#  if [ -d /Users/jsrozner/google_drive/_jsrozner_docs/local_sync/obsidian ];
+#  then
+#    echo composing obsidian vim synthetic
+#    . `pwd`/vim.obsidian/make_obsidian_vimrc.sh
+# todo: we need a config file (in this case, where is obsidian vault dir)
+    echo "symlinking vim rc to obsidian (verify, since before we had to copy seemed not to work sometimes)"
+    create_and_verify_symlink `pwd`/vimrc.sym /Users/jsrozner/data/app_data_with_sync/obsidian/.vimrc
+    create_and_verify_symlink `pwd`/vimrc_obsidian.sym /Users/jsrozner/data/app_data_with_sync/obsidian/.obsidian.vimrc
+    create_and_verify_symlink `pwd`/vim_obsidian_js_helpers.js /Users/jsrozner/data/app_data_with_sync/obsidian/.vim_js_helpers.js
+
+    # dev vault for development
+    create_and_verify_symlink `pwd`/vimrc.sym /Users/jsrozner/docs_local/_programming/2024\ obsidian/_dev_vault/.vimrc
+    create_and_verify_symlink `pwd`/vimrc_obsidian.sym /Users/jsrozner/docs_local/_programming/2024\ obsidian/_dev_vault/.obsidian.vimrc
+    create_and_verify_symlink `pwd`/vim_obsidian_js_helpers.js /Users/jsrozner/docs_local/_programming/2024\ obsidian/_dev_vault/.vim_js_helpers.js
+#  else
+#    echo "no obsidian vault found. will not link vimrc"
+#  fi
 else
   echo "skipped some links because not on mac"
 fi
@@ -55,6 +80,7 @@ fi
 echo -e "\n\n"
 echo If links failed, run with \"force\"
 echo
+# todo: print this if the docs are not yet linked / verify it somehow
 echo Consider also linking docs by running
 echo "   bash `pwd`/scripts/link_docs.sh"
 
