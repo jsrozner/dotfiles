@@ -1,6 +1,15 @@
 # loaded from bash_profile if on a *.stanford.edu
+#
+# Stanford NLP group defaults
+
+# Newer
+#export TRANSFORMERS_CACHE=/u/scr/nlp/data/transformers_cache
+
+PATH=/u/nlp/anaconda/main/anaconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/u/nlp/bin:/usr/local/cuda-10.1/bin:/u/nlp/aws/bin
+
 # brew on linux machine
 eval $(/sailhome/rozner/.linuxbrew/bin/brew shellenv)
+
 # don't put duplicate lines or lines starting with space in the history.
 # See bash(1) for more options
 HISTCONTROL=ignoreboth
@@ -52,25 +61,42 @@ fi
 
 source /usr/share/bash-completion/completions/git
 
-# Stanford NLP group defaults
-
-PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/u/nlp/bin:/usr/local/cuda-10.1/bin:/u/nlp/aws/bin
-
+# 10/2024 - new installation (personal version)
+# we're using /nlp/u/rozner instead of /nlp/scr/rozner since the latter isn't
+# working
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
-echo setup anaconda for stanford
-__conda_setup="$('/u/nlp/anaconda/main/anaconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+# __conda_setup="$('/nlp/scr/username/miniconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+__conda_setup="$('/nlp/u/rozner/miniconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
 if [ $? -eq 0 ]; then
     eval "$__conda_setup"
 else
-    if [ -f "/u/nlp/anaconda/main/anaconda3/etc/profile.d/conda.sh" ]; then
-        . "/u/nlp/anaconda/main/anaconda3/etc/profile.d/conda.sh"
+    if [ -f "/nlp/u/rozner/miniconda3/etc/profile.d/conda.sh" ]; then
+        . "/nlp/u/rozner/miniconda3/etc/profile.d/conda.sh"
     else
-        export PATH="/u/nlp/anaconda/main/anaconda3/bin:$PATH"
+        export PATH="/nlp/u/rozner/miniconda3/bin:$PATH"
     fi
 fi
 unset __conda_setup
 # <<< conda initialize <<<
+
+
+# original (shared installation)
+## >>> conda initialize >>>
+## !! Contents within this block are managed by 'conda init' !!
+#echo setup anaconda for stanford
+#__conda_setup="$('/u/nlp/anaconda/main/anaconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+#if [ $? -eq 0 ]; then
+#    eval "$__conda_setup"
+#else
+#    if [ -f "/u/nlp/anaconda/main/anaconda3/etc/profile.d/conda.sh" ]; then
+#        . "/u/nlp/anaconda/main/anaconda3/etc/profile.d/conda.sh"
+#    else
+#        export PATH="/u/nlp/anaconda/main/anaconda3/bin:$PATH"
+#    fi
+#fi
+#unset __conda_setup
+## <<< conda initialize <<<
 
 # helper env for nlprun to set environment
 if [ ! $ANACONDA_ENV == '' ]; then
@@ -79,6 +105,8 @@ fi
 
 # make new files group read+writeable by default
 umask 002
+
+cat /etc/motd
 
 #############################
 #############################

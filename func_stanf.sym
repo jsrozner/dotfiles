@@ -155,3 +155,9 @@ function tunnels {
     echo "linked port $3"
   fi
 }
+
+function mydf {
+  df -h /nlp/scr/`whoami`
+  df -h /nlp/u/`whoami`
+  df -h /sailhome/`whoami`
+}
