@@ -25,6 +25,9 @@ set -g @plugin 'tmux-plugins/tmux-sensible'
 set -g @plugin 'tmux-plugins/tmux-resurrect'
 set -g @plugin 'tmux-plugins/tmux-continuum'
 set -g @continuum-restore 'on'
+# 12/8/2024: capture pane contents? (todo: does it work?)
+set -g @resurrect-capture-pane-contents 'on'
+
 
 # Add more plugins below this line
 #set -g @plugin 'christoomey/vim-tmux-navigator'
@@ -63,9 +66,24 @@ bind -r L resize-pane -R 5   # 5 px bigger right#
 set-window-option -g mode-keys vi     # equiv to setw ...
 set -g status-keys vi
 
-# Reload key
+#################
+######## misc mods
+# reload
 bind r source-file ~/.tmux.conf \; display "Reloaded ~/.tmux.conf"
+# change directory of current session
+# todo: why won't this work
+# bind alt-o (make sure that terminal use alt as meta key is set!) to change dir
+# since it's bind it's ctl-A and then alt-o
+bind M-o attach-session -c "#{pane_current_path}"\; display-message "Attach dir to #{pane_current_path}"
+bind-key -n C-p previous-window
+bind-key -n C-n next-window
 
+# enable reload of pane, e.g., if we want to resource dotfiles, running `res` gives weird behaviors
+bind M-r respawn-pane -k -c "#{pane_current_path}"
+
+# show name of tmux session in terminal tab
+set-option -g set-titles on
+set-option -g set-titles-string '#S'
 
 
 ###########################
