@@ -15,23 +15,29 @@ Host jamie
   User rozner
   GSSAPIDelegateCredentials yes
   GSSAPIAuthentication yes
-Host sc
+Host sc sc.stanford.edu
   HostName sc.stanford.edu
   ProxyJump jamie
   User rozner
   GSSAPIDelegateCredentials yes
   GSSAPIAuthentication yes
-Host scdt
+Host scdt scdt.stanford.edu
   HostName scdt.stanford.edu
   ProxyJump jamie
   User rozner
   GSSAPIDelegateCredentials yes
   GSSAPIAuthentication yes
-Host john*.stanford.edu jagupard*.stanford.edu
+Host john*.stanford.edu jagupard*.stanford.edu sphinx*.stanford.edu
   User rozner
   ProxyJump jamie
   GSSAPIDelegateCredentials yes
   GSSAPIAuthentication yes
+Host myth myth.stanford.edu
+  HostName myth.stanford.edu
+  User rozner
+  ControlMaster auto
+  ControlPath ~/.ssh/%r@%h:%p
+  ControlPersist yes
 
 # Default
 #Host *

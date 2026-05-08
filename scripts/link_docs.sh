@@ -4,9 +4,10 @@ target_dir="$HOME/docs_all"
 [[ -d "$target_dir" ]] || (echo "making dir $target_dir"; mkdir "$target_dir")
 
 # two valid google drive locations
-[[ -d "$HOME/Google Drive" ]] \
-  && gdrive_base="$HOME/Google Drive" \
-  || gdrive_base="$HOME/google_drive"
+# [[ -d "$HOME/Google Drive" ]] \
+#  && gdrive_base="$HOME/Google Drive" \
+#  || gdrive_base="$HOME/google_drive"
+gdrive_base="$HOME/google_drive"
 
 [[ -d "$gdrive_base" ]] || (echo 'no valid google drive dir'; exit 1)
 echo "Will link dirs from $gdrive_base"
@@ -59,5 +60,3 @@ do
 done
 
 echo "pre-existing, not relinked: $ct_exists"
-
-

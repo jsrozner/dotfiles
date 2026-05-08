@@ -3,6 +3,9 @@
 # many configs are loaded from other files
 # different configs loaded based on OS
 
+# todo: why did we need to add this? happened around the time that we symlinked a bunch of stuff to usr/local for xcode
+export PATH="/opt/homebrew/bin/:$PATH"
+
 # Load the shell dotfiles, and then some:
 # removed: path, extra
 
@@ -14,22 +17,14 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$(brew --prefix)/opt/nvm/nvm.sh" ] && \. "$(brew --prefix)/opt/nvm/nvm.sh"  # This loads nvm
 
 if [[ $SHELL == *zsh ]]; then
-  # zsh completions
-  if type brew &>/dev/null; then
-    FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
-
-    autoload -Uz compinit
-    compinit
-  fi
-
-  # todo: git info is not working
-  source ~/.prompt_zsh
-
-  # todo
-  echo "TODO Review settings for zsh history"
-  # setopt inc_append_history hist_ignore_dups hist_ignore_space
-else 
+  #####
+  # Zsh (todo: put in other place? / separate into common etc?)
+  #####
+  source ~/.zshrc_custom
+else
+  #####
   # BASH
+  #####
   echo "Setting defaults for BASH"
   echo 'setting for m1 chip (nvm, bash_completion)'
 
@@ -63,13 +58,13 @@ else
   # BASH mods
   #########
   echo "making various bash mods"
+  # VI mode!
+  set -o vi
 
   # avoid closing tmux sessions
   set -o ignoreeof
   # Case-insensitive globbing (used in pathname expansion)
   shopt -s nocaseglob
-  # Append to the Bash history file, rather than overwriting it
-  shopt -s histappend
   # Autocorrect typos in path names when using `cd`
   shopt -s cdspell
   # Enable some Bash 4 features when possible:
@@ -78,6 +73,16 @@ else
   for option in autocd globstar; do
     shopt -s "$option" 2> /dev/null
   done
+
+  # history
+  # Append to the Bash history file, rather than overwriting it
+  shopt -s histappend
+# Larger bash history (allow 32³ entries; default is 500)
+  export HISTSIZE=32768
+  export HISTFILESIZE=$HISTSIZE
+  export HISTCONTROL=ignoredups
+  # Make some commands not show up in history
+  export HISTIGNORE="ls:cd:cd -:pwd:exit:date:* --help"
 
 fi
 
@@ -93,8 +98,6 @@ done
 unset file
 echo "Done sourcing auxiliary. Continuing in bash_profile" 
 
-# VI mode!
-set -o vi
 
 
 ##################
@@ -126,9 +129,16 @@ echo "we seem to be on joshs mac. sourcing appropriately"
 ###
 # PATH mods
 ###
+# todo: these should be diff for homebrew?
 # default OS X PATH, look in current directory
-export GOPATH="/usr/local/gopath"
-export PATH="$GOPATH:$GOPATH/bin:$PATH:$HOME/.bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:."
+#export GOPATH="/usr/local/gopath"
+#export GOPATH="/opt/unmanaged/go"
+#export PATH="$GOPATH:$GOPATH/bin:$PATH:$HOME/.bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:."
+export GOPATH="$HOME/.go"
+export GOROOT="$(brew --prefix golang)/libexec"
+# todo: review these
+export PATH="$PATH:$HOME/.bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:."
+export PATH=$PATH:$GOPATH/bin
 # todo needed?
 export PATH=/usr/local/sbin:$PATH
 # default OS X CDPATH. Can be overwritten in other profiles.
@@ -152,9 +162,9 @@ then
       eval "$__conda_setup"
   else
       if [ -f "/opt/homebrew/Caskroom/miniconda/base/etc/profile.d/conda.sh" ]; then
-          . "/opt/homebrew/Caskroom/miniconda/base/etc/profile.d/conda.sh"
+# . "/opt/homebrew/Caskroom/miniconda/base/etc/profile.d/conda.sh"  # commented out by conda initialize
       else
-          export PATH="/opt/homebrew/Caskroom/miniconda/base/bin:$PATH"
+# export PATH="/opt/homebrew/Caskroom/miniconda/base/bin:$PATH"  # commented out by conda initialize
       fi
   fi
   unset __conda_setup

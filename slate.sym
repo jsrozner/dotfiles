@@ -21,6 +21,7 @@ alias showHintsLeftHand hint AOEUIYQJKX
 alias showNormalHint hint AOEUIDHTNSYXFBPKGMCW
 alias browser 'Google Chrome'
 alias editor 'Sublime Text 2'
+alias terminal 'Terminal'
  
 # Abstract positions
 alias full          move screenOriginX;screenOriginY                  screenSizeX;screenSizeY
@@ -62,7 +63,13 @@ default 1monitor  resolutions:${mon-laptop}
  
 alias hyper ctrl;shift;alt;cmd
 
-bind e:cmd  ${showNormalHint}
+# bind e:cmd  ${showNormalHint}
+
+# app bindings
+bind 1:ctrl focus ${terminal}
+bind 2:ctrl focus ${browser}
+bind 3:ctrl focus "WebStorm"
+bind 4:ctrl focus "Obsidian"
  
 # Location bindings
 bind left:${hyper} ${lefthalf}

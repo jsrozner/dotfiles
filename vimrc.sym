@@ -42,7 +42,7 @@ set ignorecase
 set hlsearch
 
 " Wrap lines
-set textwidth=80
+"set textwidth=80
 set fo+=t
 
 filetype indent on
@@ -68,5 +68,5 @@ set statusline+=%F
 "nmap j gj
 " nmap k gk
 " I like using H and L for beginning/end of line
-nmap H ^
-nmap L $
+nmap H ^ <CR>
+nmap L $ <CR>

@@ -1,10 +1,29 @@
 # Josh’s dotfiles
 
+# new notes
+- zsh -> see ohmyzsh, but we automatically clone git repos for this
+  - could we do the same thing for tmux? 
+  - consider other things that are not amenable to autosetup
+
 ####
 # Notes: 02/01/2023:
 - create a new ssh key on github/ on the machine
 - clone with ssh (otherwise need to run git remote to change from http to https), run setup.sh; handle any pre-existing files like bashrc
 - git submodule update --recursive --init (necessary for tmux/ vim etc)
+  - should add omyzsh (instead we did) - `wget https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh install.sh`
+    - see https://github.com/ohmyzsh/ohmyzsh/issues/11153
+  - this might overwrite zshrc (todo)
+
+# Ohmyzsh config
+- fonts: 
+```
+git clone https://github.com/powerline/fonts
+cd fonts && ./install.sh
+rm -rf fonts
+```
+- Terminal -> Settings... -> Profiles -> Text -> (Change Font) - menlo
+- 
+
 - verify that tmux/vim play well together by trying to move bw tmux and vim
   windows
 

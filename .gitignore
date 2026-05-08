@@ -1,14 +1,19 @@
 .netrwhist
 *.swp
+# todo: not sure if we are consistent on these
 other_config/Alfred.alfredpreferences/remote
 other_config/Alfred.alfredpreferences/workflows
 other_config/karabiner/automatic_backups/
 
+# todo: is this because these are git repos?
 tmux.sym/plugins/*
 tmux.sym/resurrect
 
-# don't include scripts_launch/bin, which should be symlinks
-scripts_launch/bin/*
 # don't include autobackup stuff
 autobackup/*
+backup/*
+config/*
+
+# don't include scripts_launch/bin, which should be symlinks
+scripts_launch/bin/*
 

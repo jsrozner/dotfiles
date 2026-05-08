@@ -1,12 +1,15 @@
 ##################
 ## MY FUNCTIONS ##
 ##################
+source ~/.dotfiles/functions/functions_git.sh
+
 # function cdl {
 #   _cd $1 && ls
 # }
 # echo "sourcing functions (./functions)"
 # 
 # conda function
+
 function con {
   if [ ${#} -eq 0 ]; then
     echo "no environment, just enabling conda"

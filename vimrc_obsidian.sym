@@ -1,22 +1,23 @@
 " Emulate Folding https://vimhelp.org/fold.txt.html#fold-commands
 exmap togglefold obcommand editor:toggle-fold
-nmap zo :togglefold
-nmap zc :togglefold
-nmap za :togglefold
+nmap zo :togglefold<CR>
+nmap zc :togglefold<CR>
+nmap za :togglefold<CR>
 
 exmap unfoldall obcommand editor:unfold-all
-nmap zR :unfoldall
+nmap zR :unfoldall<CR>
 
 exmap foldall obcommand editor:fold-all
-nmap zM :foldall
+nmap zM :foldall<CR>
 
 " for bullets - when hitting o, treat it as go to end of line and hit enter
 " Smarter o and O (inserting prefix for markdown lists)
 " see https://forum.obsidian.md/t/vim-o-and-o-should-respect-understand-current-context-lists/48386/19
 exmap blankBelow obcommand obsidian-editor-shortcuts:insertLineBelow
 exmap blankAbove obcommand obsidian-editor-shortcuts:insertLineAbove
-nmap &a& :blankAbove
-nmap &b& :blankBelow
+" note that we can have CR only on one of these, not on both
+nmap &a& :blankAbove<CR>
+nmap &b& :blankBelow<CR>
 nmap o &b&i
 nmap O &a&i
 
@@ -28,13 +29,13 @@ nmap O &a&i
 
 exmap nextHeading jsfile .vim_js_helpers.js {jumpHeading(true)}
 exmap prevHeading jsfile .vim_js_helpers.js {jumpHeading(false)}
-nmap ]] :nextHeading
-nmap [[ :prevHeading
+nmap ]] :nextHeading<CR>
+nmap [[ :prevHeading<CR>
 
 exmap upJosh jsfile .vim_js_helpers.js {moveUpSkipCollapsed(false)}
 exmap downJosh jsfile .vim_js_helpers.js {moveUpSkipCollapsed(true)}
-nmap j :upJosh
-nmap k :downJosh
+nmap j :upJosh<CR>
+nmap k :downJosh<CR>
 
 " does not work
 " function! PreserveVisualColumn(motion)

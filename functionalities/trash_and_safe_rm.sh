@@ -21,8 +21,12 @@ rrm () {
 alias rm=_rm_wrapper
 compdef rrm=rm  # get same zsh completion
 
-compdef _wrap_trash_cli=rm
-alias t=_wrap_trash_cli
+tr () {
+  _wrap_trash_cli "$@"
+}
+compdef t=rm
+#compdef _wrap_trash_cli=rm
+#alias t=_wrap_trash_cli
 
 # support to easily empty the trash with some protections
 _tempty_local() {

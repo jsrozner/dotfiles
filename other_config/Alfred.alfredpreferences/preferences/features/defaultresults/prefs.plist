@@ -16,6 +16,10 @@
 	<true/>
 	<key>showUserDefined</key>
 	<array>
+		<string>com.adobe.pdf</string>
+		<string>com.apple.m4a-audio</string>
+		<string>com.apple.quicktime-movie</string>
+		<string>dyn.ah62d4rv4ge80g3xh</string>
 		<string>dyn.ah62d4rv4ge80s3dtqq</string>
 		<string>dyn.ah62d4rv4ge80s65kqzw1k</string>
 	</array>

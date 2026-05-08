@@ -53,7 +53,7 @@ source_with_echo() {
 
 # during loading, set up so that we echo which file we are in
 alias source=source_with_echo
-[ -n "$PS1" ] && source ~/.bash_profile
+[ -n "$PS1" ] && source ~/.bash_profile || echo "Either not PS1 or bash_profile had an issue loading"
 unalias source
 
 # todo: print "messages while loading"
@@ -64,3 +64,4 @@ unset -f _msg # unset function
 
 # new experiment #todo(nc)
 initHist
+export PATH="/opt/homebrew/opt/ruby/bin:$PATH"

@@ -103,3 +103,8 @@
 	cmd = git-nbmergetool merge \"$BASE\" \"$LOCAL\" \"$REMOTE\" \"$MERGED\"
 [mergetool]
 	prompt = false
+[delta]
+	minus-style = normal
+	plus-style = normal
+	wrap-max-lines = unlimited
+	max-line-length = 0
