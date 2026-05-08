@@ -2,6 +2,11 @@
 #### ALIASES #####
 ##################
 
+# josh misc
+# todo: this does not appropriately load things in terminal shell (no vim behavior?)
+# todo: maybe remove; probably want to reload the whole terminal window
+alias res="source ~/.zshrc"
+
 # tmux
 alias t="tmux"
 alias ta="t a -t"

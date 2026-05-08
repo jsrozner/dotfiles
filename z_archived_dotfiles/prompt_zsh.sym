@@ -1,3 +1,5 @@
+# not in use; used oh my zsh instead
+
 export TERM=xterm-color
 
 RED=$(tput setaf 1)
@@ -26,6 +28,7 @@ parse_git_branch () {
 setopt PROMPT_SUBST
 
 # Note: needs to be single quote in order to rerun
+# see https://stackoverflow.com/questions/59558252/make-zsh-prompt-update-each-time-a-command-is-executed
 PROMPT='${BLUE}%n@%m %~ ${RED} $(parse_git_branch) ${GREEN}
 [%*] $WHITE'
 

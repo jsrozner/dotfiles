@@ -1,0 +1,99 @@
+# oh my zsh
+unalias source
+echo "sourcing zsh_omzsh"
+source ~/.zsh_omzsh
+alias source=source_with_echo
+
+## source prompt (will overwrite theme)
+source ~/.zsh_prompt
+
+# fixes misbehavior between zsh-auto and zsh-vi-mode when j/k don't open history
+# https://github.com/softmoth/zsh-vim-mode/issues/25
+bindkey -M vicmd "k" up-line-or-beginning-search
+bindkey -M vicmd "j" down-line-or-beginning-search
+
+# zsh-full-autoupdate frequency
+export UPDATE_ZSH_DAYS=13
+
+# fzf-tab
+# disable sort when completing `git checkout`
+zstyle ':completion:*:git-checkout:*' sort false
+# set descriptions format to enable group support
+zstyle ':completion:*:descriptions' format '[%d]'
+# set list-colors to enable filename colorizing
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+# preview directory's content with exa when completing cd
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'exa -1 --color=always $realpath'
+# switch group using `,` and `.`
+zstyle ':fzf-tab:*' switch-group ',' '.'
+
+# fzf issues, consider (tmux/vim and fzf overlap)
+# export FZF_DEFAULT_OPTS='--bind alt-j:down,alt-k:up'
+# see https://github.com/junegunn/fzf/issues/174
+
+# todo https://github.com/Aloxaf/fzf-tab/issues/214
+# fzf / tabbing
+bindkey "^[[Z" fzf-tab-complete
+bindkey "^I" expand-or-complete
+zstyle ':fzf-tab:*' fzf-bindings 'tab:accept'   # first tab to autocomp; second tab to select
+
+# todo
+# zsh history
+# setopt inc_append_history hist_ignore_dups hist_ignore_space
+source ~/.hist_tmux
+#  setopt hist_ignore_dups hist_ignore_space nosharehistory
+
+# todo: probably want to restrict to mac; maybe want to put in a diff common directory for use on other machines
+# todo: automate this process
+# "terminal is not fully functional" fix
+# https://gpanders.com/blog/the-definitive-guide-to-using-tmux-256color-on-macos/
+[ -d $HOME/.local/share/terminfo ] || echo "terminfo dir does not exist" &&
+  export TERMINFO_DIRS=$TERMINFO_DIRS:$HOME/.local/share/terminfo
+
+#######
+### znap
+#######
+# todo
+# znap (https://github.com/marlonrichert/zsh-snap)
+# [[ -r ~/.dotfiles/znap/znap.zsh ]] ||
+#     git clone --depth 1 -- https://github.com/marlonrichert/zsh-snap.git ~/.dotfiles/znap
+# source ~/.dotfiles/znap/znap.zsh
+
+# `znap prompt` makes your prompt visible in just 15-40ms!
+#znap prompt sindresorhus/pure
+
+# `znap source` starts plugins.
+#https://github.com/marlonrichert/zsh-autocomplete
+#znap source marlonrichert/zsh-autocomplete
+#zstyle ':autocomplete:*' default-context history-incremental-search-backward
+#zstyle ':autocomplete:tab:*' widget-style menu-select
+
+# `znap eval` makes evaluating generated command output up to 10 times faster.
+#znap eval iterm2 'curl -fsSL https://iterm2.com/shell_integration/zsh'
+
+# `znap function` lets you lazy-load features you don't always need.
+#znap function _pyenv pyenv "znap eval pyenv 'pyenv init - --no-rehash'"
+#compctl -K    _pyenv pyenv
+
+# `znap install` adds new commands and completions.
+#znap install aureliojargas/clitest zsh-users/zsh-completions
+
+########
+### not needed after oh my zsh
+########
+# consider also `bindkey -e` (see https://unix.stackexchange.com/questions/30168/how-to-enable-reverse-search-in-zsh)
+# or incremental-pattenr-search
+# bindkey '^R' history-incremental-search-backward
+# see https://unix.stackexchange.com/questions/290392/backspace-in-zsh-stuck
+# bindkey -v '^?' backward-delete-char  # enable backspace! (vim setting different)
+
+# zsh completions
+# if type brew &>/dev/null; then
+#   FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
+#
+#   autoload -Uz compinit
+#   compinit
+# fi
+
+# zsh prompt
+# source ~/.prompt_zsh
