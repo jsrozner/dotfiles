@@ -1,0 +1,98 @@
+# from https://github.com/tmux-plugins/tmux-resurrect/issues/310
+# History control
+
+# the detailed meaning of the below three variable can be found in `man zshparam`.
+#export HISTFILE=~/.histfile
+export HISTSIZE=1000000   # the number of items for the internal history list
+export SAVEHIST=1000000   # maximum number of items for the history file
+
+# The meaning of these options can be found in man page of `zshoptions`.
+setopt HIST_IGNORE_ALL_DUPS  # do not put duplicated command into history list
+setopt HIST_SAVE_NO_DUPS  # do not save duplicated command
+setopt HIST_REDUCE_BLANKS  # remove unnecessary blanks
+# todo: i think we should not do this since, we are modifying the prompt to append
+setopt INC_APPEND_HISTORY_TIME  # append command to history file immediately after execution
+setopt EXTENDED_HISTORY  # record command start time
+#setopt inc_append_history  # only one of these two https://askubuntu.com/questions/23630/how-do-you-share-history-between-terminals-in-zsh
+setopt share_history  # should be reading and writing every time
+
+HISTS_DIR=$HOME/.bash_history.d
+mkdir -p "${HISTS_DIR}"
+
+function getHistFile() {
+  if [ -n "${TMUX_PANE}" ]; then
+    # session, window index, pane number
+    echo "${HISTS_DIR}/bash_history_tmux_$(tmux display-message -t $TMUX_PANE -p '#S:#I:#P')"
+  else
+    echo "${HISTS_DIR}/bash_history_no_tmux"
+  fi
+}
+
+function initHist() {
+  HISTFILE=$(getHistFile)
+  #echo "$HISTFILE"
+#  echo "histfile is ${HISTFILE}"
+  # Only load history on the second call of this function (first time HISTINIT should be 0)
+  if ((HISTINIT == 1)); then
+    echo "using histfile $HISTFILE"
+    # Write out any initial command given before we load the histfile
+#    history -a
+    # Clear and read the history from disk
+#    history -c
+#    history -r
+    HISTFILE_LOADED=$HISTFILE
+  fi
+  if [[ -n "${HISTFILE_LOADED}" && "$HISTFILE" != "$HISTFILE_LOADED" ]]; then
+    echo "histfile changed to $HISTFILE"
+    # History file changed (pane/window moved), write out history to new file
+#    history -w
+    mv "$HISTFILE" "$HISTFILE_LOADED"
+    HISTFILE_LOADED=$HISTFILE
+  fi
+  if ((HISTINIT <= 1)); then
+    ((HISTINIT += 1))
+  fi
+}
+
+# initialization
+# this might break for pane renumbering
+#HISTINIT=0
+HISTINIT=1
+
+# After each command, save history
+function myprompt() {
+  initHist
+#  history -a
+}
+
+# 'ZSH_VERSION' only defined in Zsh
+# 'precmd' is a special function name known to Zsh
+[ ${ZSH_VERSION} ] && precmd() { myprompt; }
+
+# 'BASH_VERSION' only defined in Bash
+# 'PROMPT_COMMAND' is a special environment variable name known to Bash
+#[ ${BASH_VERSION} ] && PROMPT_COMMAND="initHist; history -a; $PROMPT_COMMAND"
+
+
+# search all history
+function ha() {
+  python3 "/Users/jsrozner/.dotfiles/concatHist.py"
+  cat "/Users/jsrozner/.bash_history.d/all_history" | fzf --reverse
+}
+#fzf-history-widget () {
+#	local selected num
+#	setopt localoptions noglobsubst noposixbuiltins pipefail no_aliases 2> /dev/null
+#	selected=($(fc -rl 1 | awk '{ cmd=$0; sub(/^[ \t]*[0-9]+\**[ \t]+/, "", cmd); if (!seen[cmd]++) print $0 }' |
+#    FZF_DEFAULT_OPTS="--height ${FZF_TMUX_HEIGHT:-40%} ${FZF_DEFAULT_OPTS-} -n2..,.. --scheme=history --bind=ctrl-r:toggle-sort,ctrl-z:ignore ${FZF_CTRL_R_OPTS-} --query=${(qqq)LBUFFER} +m" $(__fzfcmd)))
+#	local ret=$?
+#	if [ -n "$selected" ]
+#	then
+#		num=$selected[1]
+#		if [ -n "$num" ]
+#		then
+#			zle vi-fetch-history -n $num
+#		fi
+#	fi
+#	zle reset-prompt
+#	return $ret
+#}
